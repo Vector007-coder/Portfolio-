@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { ThemeToggle } from './ThemeToggle'
+import { EmailAction } from './EmailAction'
 import { profile, isPlaceholder } from '@/content/profile'
 
 const NAV = [
@@ -67,12 +68,12 @@ export function SiteHeader() {
                   itself rather than a link that scrolls nowhere. */}
               {!isPlaceholder(profile.email) && (
                 <li>
-                  <a
-                    href={`mailto:${profile.email}`}
+                  <EmailAction
+                    email={profile.email}
                     className="link-underline font-mono text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft transition-colors duration-300 hover:text-ink"
                   >
                     Contact
-                  </a>
+                  </EmailAction>
                 </li>
               )}
             </ul>

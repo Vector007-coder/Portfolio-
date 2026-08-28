@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { HeroBackdrop } from './HeroBackdrop'
+import { EmailAction } from './EmailAction'
 import { profile, heroLede, isPlaceholder } from '@/content/profile'
 import { projects } from '@/content/projects'
 
@@ -59,12 +60,12 @@ export function Hero() {
                 </span>
               </Link>
               {hasEmail && (
-                <a
-                  href={`mailto:${profile.email}`}
+                <EmailAction
+                  email={profile.email}
                   className="link-underline font-mono text-[0.72rem] uppercase tracking-[0.18em] text-muted transition-colors duration-300 hover:text-ink"
                 >
                   Start a conversation
-                </a>
+                </EmailAction>
               )}
             </div>
           </div>
