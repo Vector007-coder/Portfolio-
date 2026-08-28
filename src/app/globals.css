@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Tokens as raw RGB channels so Tailwind's <alpha-value> works: text-ink/60
+ * has to resolve, and a hex value cannot carry an alpha slot.
+ *
+ * Light is the complete set. Dark redefines only the tokens, twice — once for
+ * the system preference and once for an explicit choice — so a stored
+ * preference wins over the OS in both directions.
+ */
+:root {
+  --paper: 244 244 242;
+  --raised: 255 255 255;
+  --ink: 16 16 16;
+  --ink-soft: 60 60 62;
+  --muted: 108 109 116;
+  --faint: 158 159 166;
+  --rule: 214 214 210;
+  --accent: 32 51 224;
+
+  --grain-opacity: 0.028;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: 13 13 15;
+    --raised: 22 22 26;
+    --ink: 237 237 234;
+    --ink-soft: 196 196 200;
+    --muted: 140 141 150;
+    --faint: 96 97 106;
+    --rule: 47 47 54;
+    /* Lifted off the light-mode ultramarine: the same value on a dark ground
+       reads muddy and fails contrast against body copy. */
+    --accent: 122 137 255;
+
+    --grain-opacity: 0.05;
+  }
+}
+
+:root[data-theme='dark'] {
+  --paper: 13 13 15;
+  --raised: 22 22 26;
+  --ink: 237 237 234;
+  --ink-soft: 196 196 200;
+  --muted: 140 141 150;
+  --faint: 96 97 106;
+  --rule: 47 47 54;
+  --accent: 122 137 255;
+
+  --grain-opacity: 0.05;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    @apply bg-paper font-body text-ink antialiased;
+    font-synthesis-weight: none;
+  }
+
+  ::selection {
+    @apply bg-accent text-paper;
+  }
+
+  /* Visible, and on the accent so it reads as deliberate rather than default. */
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2;
+    --tw-ring-offset-color: rgb(var(--paper));
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* The eyebrow used above every section heading. Mono and tracked out, so it
+     reads as a label rather than as small body copy. */
+  .eyebrow {
+    @apply font-mono text-[0.68rem] uppercase tracking-[0.22em] text-muted;
+  }
+
+  .rule-top {
+    @apply border-t border-rule;
+  }
+
+  /* Underline that draws in from the left on hover, rather than a colour
+     change. Cheap, compositor-friendly, and reads as considered. */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute -bottom-0.5 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-out;
+  }
+  .link-underline:hover::after,
+  .link-underline:focus-visible::after {
+    @apply origin-left scale-x-100;
+  }
+}
+
+/*
+ * A faint film over the whole page. On flat colour fields a little noise stops
+ * large areas looking like unrendered CSS, and it survives on both themes
+ * because the opacity is a token.
+ */
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Staged entrance for the hero. One orchestrated moment beats a dozen
+   scattered hover effects, and it is skipped entirely under reduced motion. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 1.1rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
