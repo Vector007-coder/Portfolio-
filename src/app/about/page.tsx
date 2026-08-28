@@ -23,14 +23,14 @@ export default function AboutPage() {
           <Portrait />
           <dl className="mt-10 space-y-6 border-t border-rule pt-8">
             <div>
-              <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+              <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-muted">
                 Discipline
               </dt>
               <dd className="mt-2 text-ink-soft">{profile.role}</dd>
             </div>
             {!isPlaceholder(profile.location) && (
               <div>
-                <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+                <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-muted">
                   Based in
                 </dt>
                 <dd className="mt-2 text-ink-soft">{profile.location}</dd>
@@ -38,7 +38,7 @@ export default function AboutPage() {
             )}
             {profile.isAvailable && (
               <div>
-                <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+                <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-muted">
                   Availability
                 </dt>
                 <dd className="mt-2 text-ink-soft">{profile.availabilityNote}</dd>

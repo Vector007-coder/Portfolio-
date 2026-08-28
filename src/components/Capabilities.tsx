@@ -34,7 +34,7 @@ export function Capabilities() {
                   {capability.tools.map((tool) => (
                     <li
                       key={tool}
-                      className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-faint"
+                      className="font-mono text-[0.66rem] uppercase tracking-[0.14em] text-muted"
                     >
                       {tool}
                     </li>

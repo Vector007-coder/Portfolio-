@@ -45,7 +45,7 @@ export function SiteHeader() {
          */}
         <span
           aria-hidden="true"
-          className="hidden justify-self-center pl-[0.42em] font-mono text-[0.7rem] uppercase tracking-[0.42em] text-faint md:block"
+          className="hidden justify-self-center pl-[0.42em] font-mono text-[0.7rem] uppercase tracking-[0.42em] text-muted md:block"
         >
           Portfolio
         </span>

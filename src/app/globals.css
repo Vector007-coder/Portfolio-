@@ -9,6 +9,13 @@
  * Light is the complete set. Dark redefines only the tokens, twice — once for
  * the system preference and once for an explicit choice — so a stored
  * preference wins over the OS in both directions.
+ *
+ * A note on --faint: it sits at 2.4:1 against paper, which is below the 4.5:1
+ * WCAG AA needs for text. That is deliberate, and it constrains where it may be
+ * used: decoration only — the 01/02 section numbering and the shapes inside the
+ * portrait fallback. Anything a reader has to actually read — eyebrows, field
+ * labels, metadata, the footer line — uses --muted, which clears AA in both
+ * themes. Reach for --faint for a mark, never for a word that carries meaning.
  */
 :root {
   --paper: 244 244 242;

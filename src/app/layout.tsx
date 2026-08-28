@@ -5,6 +5,7 @@ import '@fontsource-variable/geist-mono'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { ThemeScript } from '@/components/ThemeScript'
+import { PersonSchema } from '@/components/PersonSchema'
 import { profile, isPlaceholder } from '@/content/profile'
 import { siteUrl } from '@/lib/site'
 import './globals.css'
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" suppressHydrationWarning>
       <body className="grain min-h-screen">
         <ThemeScript />
+        <PersonSchema />
         {/* First tab stop on every page: a keyboard user should not have to
             walk the whole nav to reach the content. */}
         <a

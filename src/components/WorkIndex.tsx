@@ -54,7 +54,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
           />
         ) : (
           <div className="flex h-full items-center justify-center p-6">
-            <span className="text-center font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-faint">
+            <span className="text-center font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-muted">
               {project.client}
             </span>
           </div>
@@ -63,7 +63,7 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 
       <div className="hidden shrink-0 text-right lg:block">
         <p className="font-mono text-[0.68rem] tracking-[0.18em] text-muted">{project.year}</p>
-        <p className="mt-2 max-w-[14ch] font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.12em] text-faint">
+        <p className="mt-2 max-w-[14ch] font-mono text-[0.62rem] uppercase leading-relaxed tracking-[0.12em] text-muted">
           {project.role}
         </p>
       </div>

@@ -75,10 +75,10 @@ export function Hero() {
           come from the data, so they cannot contradict the index below. */}
       <div className="relative z-10 mx-auto w-full max-w-[84rem] px-6 sm:px-10">
         <div className="rule-top flex flex-wrap items-baseline justify-between gap-4 py-5">
-          <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">
+          <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
             Selected work
           </span>
-          <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">
+          <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
             {projects.length} {projects.length === 1 ? 'project' : 'projects'}
           </span>
         </div>

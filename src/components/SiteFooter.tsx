@@ -34,7 +34,7 @@ export function SiteFooter() {
         )}
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
-          <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">
+          <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
             © {year}
             {name ? ` ${name}` : ''}
             {!isPlaceholder(profile.location) ? ` · ${profile.location}` : ''}

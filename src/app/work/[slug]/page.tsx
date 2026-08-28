@@ -59,7 +59,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
             { term: 'Built with', value: project.stack.join(', ') },
           ].map((fact) => (
             <div key={fact.term}>
-              <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+              <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-muted">
                 {fact.term}
               </dt>
               <dd className="mt-2 text-ink-soft">{fact.value}</dd>
@@ -68,7 +68,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
           {(project.liveUrl || project.sourceUrl) && (
             <div>
-              <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-faint">
+              <dt className="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-muted">
                 Links
               </dt>
               <dd className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
@@ -140,7 +140,7 @@ export default async function WorkPage({ params }: WorkPageProps) {
           className="mx-auto w-full max-w-[84rem] px-6 sm:px-10"
         >
           <Link href={`/work/${next.slug}`} className="group block border-t border-rule py-12">
-            <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-faint">
+            <span className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
               Next
             </span>
             <p className="mt-4 max-w-[22ch] text-headline font-semibold transition-colors duration-500 group-hover:text-accent">
